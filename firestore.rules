@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===================================================================
+    // FireChat uses Firebase Admin SDK on the FastAPI backend, which has
+    // server privileges and BYPASSES Firestore Security Rules. All user,
+    // conversation, and message access MUST go through the authenticated
+    // backend (FastAPI verifies Firebase ID tokens and checks conversation
+    // membership in code).
+    //
+    // Therefore we DENY ALL direct client-side access to every collection.
+    // Do not relax these rules for browser clients; the React app never
+    // touches Firestore directly.
+    // ===================================================================
+
+    match /users/{userId} {
+      allow read, write: if false;
+    }
+
+    match /conversations/{chatId} {
+      allow read, write: if false;
+
+      match /messages/{messageId} {
+        allow read, write: if false;
+      }
+    }
+
+    // Deny everything else by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

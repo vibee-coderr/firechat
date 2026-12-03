@@ -1,0 +1,11 @@
+backend/venv/
+backend/.venv/
+frontend/node_modules/
+.env
+.env.*
+!.env.example
+serviceAccountKey.json
+**/serviceAccountKey.json
+__pycache__/
+*.pyc
+dist/
